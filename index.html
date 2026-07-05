@@ -272,9 +272,9 @@ section { position: relative; }
 /* ── ABOUT ── */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
 .about-visual { position: relative; }
-.about-img-placeholder { width: 100%; aspect-ratio: 4/5; background: var(--charcoal-light); border: 1px solid rgba(107,122,74,0.3); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-.about-img-placeholder::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(107,122,74,0.12) 0%, transparent 60%); }
-.img-label { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: rgba(232,213,190,0.3); letter-spacing: 0.1em; }
+.about-img-placeholder { width: 100%; aspect-ratio: 4/5; border: 1px solid rgba(107,122,74,0.3); position: relative; overflow: hidden; }
+.about-img-placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.about-img-placeholder::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(107,122,74,0.12) 0%, transparent 60%); pointer-events: none; }
 .about-accent { position: absolute; bottom: -14px; right: -14px; width: 100px; height: 100px; border: 1px solid rgba(107,122,74,0.35); pointer-events: none; }
 .about-text { display: flex; flex-direction: column; gap: 22px; }
 
@@ -296,8 +296,9 @@ section { position: relative; }
 .why-point-num { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: rgba(107,122,74,0.3); line-height: 1; flex-shrink: 0; width: 44px; }
 .why-point-text h4 { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 500; color: var(--charcoal); margin-bottom: 5px; }
 .why-point-text p { font-size: 13px; color: rgba(43,43,43,0.68); line-height: 1.72; }
-.why-visual { background: var(--sage-muted); aspect-ratio: 3/4; position: relative; display: flex; align-items: flex-end; padding: 28px; overflow: hidden; }
-.why-visual::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(43,43,43,0.55) 100%); }
+.why-visual { aspect-ratio: 3/4; position: relative; display: flex; align-items: flex-end; padding: 28px; overflow: hidden; }
+.why-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.why-visual::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(43,43,43,0.55) 100%); z-index: 0; }
 .why-quote { position: relative; z-index: 1; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-style: italic; color: var(--cream); line-height: 1.45; }
 .why-quote cite { display: block; font-size: 11px; font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(232,213,190,0.55); margin-top: 10px; }
 
@@ -674,8 +675,8 @@ footer { background: #1d1d1d; padding: 28px 48px; padding-bottom: calc(28px + va
   <div class="section-inner">
     <div class="about-grid">
       <div class="about-visual reveal">
-        <div class="about-img-placeholder" role="img" aria-label="Photo placeholder — add your team photo here">
-          <span class="img-label">Your photo here</span>
+        <div class="about-img-placeholder">
+          <img src="assets/img/gallery/decorative-panelling-bedroom-east-sussex.jpg" alt="Decorative panelling and soft finish in a bedroom by Hamilton Decorating, East Sussex" loading="lazy">
         </div>
         <div class="about-accent" aria-hidden="true"></div>
       </div>
@@ -883,7 +884,8 @@ footer { background: #1d1d1d; padding: 28px 48px; padding-bottom: calc(28px + va
           </div>
         </div>
       </div>
-      <div class="why-visual reveal" aria-hidden="true">
+      <div class="why-visual reveal">
+        <img src="assets/img/gallery/acoustic-panelling-feature-wall-east-sussex.jpg" alt="Acoustic panelling feature wall installed by Hamilton Decorating, East Sussex" loading="lazy">
         <blockquote class="why-quote">
           "Every room has the potential to be a masterpiece. We're here to help you find it."
           <cite>— Hamilton Decorating</cite>
