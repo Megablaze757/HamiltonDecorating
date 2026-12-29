@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  var GA4_ID = '';
+  var GA4_ID = 'G-28S27ZNDCE';
   var ADS = { id: '', call: '', whatsapp: '', quote: '' };
   var WEB3FORMS_KEY = '';
 
