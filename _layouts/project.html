@@ -1,0 +1,51 @@
+{%- assign key = page.path | split: '/' | last | replace: '.md', '' -%}
+{%- include project-photos.html name=key -%}
+{%- assign service = site.data.services | where: 'name', page.service | first -%}
+{%- assign area = site.data.areas | where: 'name', page.town | first -%}
+{%- assign first_photo = cover -%}
+{%- include head.html image=first_photo -%}
+<main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{ site.url }}/"},{"@type":"ListItem","position":2,"name":"Projects","item":"{{ site.url }}/projects/"},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":"{{ site.url }}{{ page.url }}"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":{{ page.title | jsonify }},"description":{{ page.summary | jsonify }},"url":"{{ site.url }}{{ page.url }}","creator":{"@id":"{{ site.url }}/#business"}{% if page.town %},"locationCreated":{"@type":"Place","name":{{ page.town | jsonify }}}{% endif %}{% if first_photo %},"image":[{% for p in photos %}{{ p | uri_escape | prepend: site.url | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]{% endif %}}</script>
+<header class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/projects/">Projects</a> &rsaquo; {{ page.title | escape }}</div>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="lead">{{ page.summary | escape }}</p>
+    <div class="hero-actions-left"><a href="tel:07577482723" class="btn-primary">Call 07577 482723</a><a href="/#contact" class="btn-outline">Request a free quote</a></div>
+  </div>
+</header>
+<div class="roller-divider" aria-hidden="true"></div>
+<section class="section-dark"><div class="section-inner"><div class="content-grid"><div class="prose">
+{{ content }}
+{%- capture alt %}{{ page.title | escape }}{% if page.town %}, {{ page.town | escape }}{% endif %}{% endcapture %}
+{%- if pair_before.size > 0 %}
+<h2>Before and after</h2>
+{%- for b in pair_before %}
+<div class="photo-row before-after">
+  <figure><img class="photo" src="{{ b | uri_escape }}" alt="Before: {{ alt }}" loading="lazy"><figcaption>Before</figcaption></figure>
+  <figure><img class="photo" src="{{ pair_after[forloop.index0] | uri_escape }}" alt="After: {{ alt }}" loading="lazy"><figcaption>After</figcaption></figure>
+</div>
+{%- endfor %}
+{%- endif %}
+{%- if singles.size > 0 %}
+<div class="project-photos">
+{%- for p in singles %}
+  <img class="photo" src="{{ p | uri_escape }}" alt="{{ alt }}{% if singles.size > 1 %} (photo {{ forloop.index }}){% endif %}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+{%- endfor %}
+</div>
+{%- endif %}
+</div><aside>
+  <div class="side-card"><h2>Job details</h2><dl class="job-facts">
+    {%- if page.service %}<dt>Service</dt><dd>{% if service %}<a href="{{ service.url }}">{{ page.service | escape }}</a>{% else %}{{ page.service | escape }}{% endif %}</dd>{% endif %}
+    {%- if page.town %}<dt>Location</dt><dd>{% if area %}<a href="{{ area.url }}">{{ page.town | escape }}</a>{% else %}{{ page.town | escape }}{% endif %}</dd>{% endif %}
+    {%- if page.date %}<dt>Completed</dt><dd>{{ page.date | date: "%B %Y" }}</dd>{% endif %}
+  </dl></div>
+  <div class="side-card"><h2>Like this?</h2><p>Tell us about your project and we will arrange a free visit and a clear written estimate.</p>
+    <a href="tel:07577482723" class="btn-primary">Call 07577 482723</a>
+    <a href="https://wa.me/447577482723?text=Hi%20Hamilton%20Decorating%2C%20I%27d%20like%20a%20free%20quote%20please." target="_blank" rel="noopener noreferrer" class="btn-outline">WhatsApp us</a></div>
+  <div class="side-card"><h3>More projects</h3><ul class="side-links">
+    {%- assign others = site.projects | where_exp: 'p', 'p.url != page.url' %}
+    {%- for p in others limit: 4 %}<li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>{% endfor %}<li><a href="/projects/">All projects</a></li></ul></div>
+</aside></div></div></section>
+{% include footer.html %}

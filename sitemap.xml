@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
@@ -5,7 +8,7 @@
 
     <url>
     <loc>https://hamiltondecorating.co.uk/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://hamiltondecorating.co.uk/assets/img/logo/hamilton-decorating-logo.jpg</image:loc>
       <image:title>Hamilton Decorating — Painters and Decorators in Hastings, East Sussex</image:title>
@@ -30,7 +33,7 @@
 
   <url>
     <loc>https://hamiltondecorating.co.uk/gallery/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://hamiltondecorating.co.uk/assets/img/gallery/interior-painting-home-office-hastings.jpg</image:loc>
       <image:title>Interior painting home office Hastings</image:title>
@@ -90,47 +93,107 @@
 
   <url>
     <loc>https://hamiltondecorating.co.uk/interior-painting/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <url>
     <loc>https://hamiltondecorating.co.uk/exterior-painting/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <url>
     <loc>https://hamiltondecorating.co.uk/wallpaper-hanging/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <url>
     <loc>https://hamiltondecorating.co.uk/wall-panelling/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <url>
     <loc>https://hamiltondecorating.co.uk/cabinet-refinishing/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <url>
     <loc>https://hamiltondecorating.co.uk/painters-decorators-hastings/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <url>
     <loc>https://hamiltondecorating.co.uk/painters-decorators-bexhill/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <url>
     <loc>https://hamiltondecorating.co.uk/painters-decorators-eastbourne/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <url>
     <loc>https://hamiltondecorating.co.uk/painters-decorators-rye/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://hamiltondecorating.co.uk/commercial-decorating/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://hamiltondecorating.co.uk/school-decorating/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://hamiltondecorating.co.uk/landlord-decorating/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://hamiltondecorating.co.uk/timber-repairs/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://hamiltondecorating.co.uk/door-hanging/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://hamiltondecorating.co.uk/skirting-architrave-fitting/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://hamiltondecorating.co.uk/painters-decorators-battle/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://hamiltondecorating.co.uk/painters-decorators-polegate/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://hamiltondecorating.co.uk/painters-decorators-tunbridge-wells/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+
+  <url>
+    <loc>https://hamiltondecorating.co.uk/projects/</loc>
+  </url>
+
+  {%- for p in site.projects %}
+  <url>
+    <loc>{{ site.url }}{{ p.url }}</loc>
+  </url>
+  {%- endfor %}
+
+  <url>
+    <loc>https://hamiltondecorating.co.uk/privacy-policy/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
 </urlset>

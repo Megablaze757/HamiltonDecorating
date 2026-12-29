@@ -1,0 +1,17 @@
+# GitHub Pages builds the site with this file. Ordinary HTML pages are published unchanged.
+url: https://hamiltondecorating.co.uk
+title: Hamilton Decorating
+future: true          # a job dated today still publishes straight away
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+
+exclude:
+  - README.md
+  - HOW-TO-ADD-A-PROJECT.md

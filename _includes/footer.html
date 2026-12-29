@@ -1,0 +1,26 @@
+<div class="roller-divider" aria-hidden="true"></div>
+<section class="section-dark cta-band" aria-labelledby="cta-h"><div class="section-inner">
+  <h2 class="section-heading" id="cta-h">Ready for a free quote?</h2>
+  <p>We will visit, talk through your plans and send a clear written estimate. No obligation.</p>
+  <div class="cta-btns"><a href="tel:07577482723" class="btn-primary">Call 07577 482723</a><a href="https://wa.me/447577482723?text=Hi%20Hamilton%20Decorating%2C%20I%27d%20like%20a%20free%20quote%20please." target="_blank" rel="noopener noreferrer" class="btn-outline">WhatsApp us</a></div>
+</div></section>
+</main>
+<footer>
+  <p class="footer-copy">&copy; 2026 Hamilton Decorating. Hastings, East Sussex. All rights reserved.</p>
+  <nav class="footer-links" aria-label="Footer navigation">
+    <a href="/">Home</a><a href="/gallery/">Gallery</a><a href="/projects/">Projects</a><a href="/painters-decorators-hastings/">Hastings</a><a href="/painters-decorators-bexhill/">Bexhill</a><a href="/painters-decorators-eastbourne/">Eastbourne</a><a href="/painters-decorators-rye/">Rye</a><a href="/painters-decorators-battle/">Battle</a><a href="/painters-decorators-polegate/">Polegate</a><a href="/painters-decorators-tunbridge-wells/">Tunbridge Wells</a><a href="/privacy-policy/">Privacy</a><a href="tel:07577482723">07577 482723</a>
+  </nav>
+  <div class="footer-badge" aria-hidden="true">Hamilton<span style="color:var(--sage);">.</span></div>
+</footer>
+<div class="site-credit"><p>Site by <a href="https://sacharaif.exposureboost.co.uk" target="_blank" rel="noopener noreferrer">Sacha Raif</a></p></div>
+<div class="sticky-call-bar" role="complementary" aria-label="Quick call button"><a href="tel:07577482723" aria-label="Call Hamilton Decorating on 07577 482723">☎ &nbsp;Call for a Free Quote &mdash; 07577 482723</a></div>
+<script>
+  const nav=document.getElementById('main-nav');
+  window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60)},{passive:true});
+  function toggleMenu(){const m=document.getElementById('mobile-menu'),b=document.getElementById('hamburger-btn');const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('mobile-menu').classList.contains('open'))toggleMenu()});
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -74,6 +74,14 @@
       "name": "Rye"
     },
     {
+      "@type": "Town",
+      "name": "Battle"
+    },
+    {
+      "@type": "Town",
+      "name": "Polegate"
+    },
+    {
       "@type": "City",
       "name": "Tunbridge Wells"
     },
@@ -128,6 +136,14 @@
     {
       "@type": "Town",
       "name": "Rye"
+    },
+    {
+      "@type": "Town",
+      "name": "Battle"
+    },
+    {
+      "@type": "Town",
+      "name": "Polegate"
     },
     {
       "@type": "City",
@@ -187,6 +203,54 @@
         "itemOffered": {
           "@type": "Service",
           "name": "Colour Consultation"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Commercial Decorating",
+          "url": "https://hamiltondecorating.co.uk/commercial-decorating/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "School Decorating",
+          "url": "https://hamiltondecorating.co.uk/school-decorating/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Landlord Decorating",
+          "url": "https://hamiltondecorating.co.uk/landlord-decorating/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Timber Repairs",
+          "url": "https://hamiltondecorating.co.uk/timber-repairs/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Door Hanging",
+          "url": "https://hamiltondecorating.co.uk/door-hanging/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Skirting & Architrave Fitting",
+          "url": "https://hamiltondecorating.co.uk/skirting-architrave-fitting/"
         }
       }
     ]
@@ -702,7 +766,23 @@ a.area-item:hover{background:var(--charcoal-light)}
 .service-link:hover{color:var(--cream)}
 .areas-grid.six{max-width:760px}
 nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;transition:none;justify-content:flex-start}
+
+/* More services links, two-button quote form */
+.more-services { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.more-services a { border: 1px solid rgba(138,153,96,0.4); padding: 10px 18px; font-size: 13px; color: var(--cream); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.more-services a:hover { background: rgba(107,122,74,0.18); }
+.form-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.form-buttons .form-submit { flex: 1 1 220px; width: auto; min-height: 50px; padding: 16px 12px; letter-spacing: 0.05em; white-space: nowrap; }
+.form-buttons .form-submit:disabled { opacity: 0.6; cursor: wait; }
+.form-submit-alt { background: transparent; border: 1px solid var(--sage-light); }
+.form-status { font-size: 14px; line-height: 1.6; margin-top: 12px; color: var(--cream); }
+.form-status:empty { display: none; }
+.form-status.error { color: #f0b8a0; }
+.form-hp { position: absolute; left: -9999px; }
+
+@media (min-width:769px) and (max-width:1080px){#main-nav{padding-left:24px;padding-right:24px}.nav-links{gap:18px}.nav-links a{font-size:12px;letter-spacing:.05em}.nav-phone{display:none}.nav-cta{white-space:nowrap}}
 </style>
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
 
@@ -712,7 +792,7 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
   <ul class="nav-links" role="list">
     <li><a href="#about">About</a></li>
     <li><a href="#services">Services</a></li>
-    <li><a href="/gallery/">Gallery</a></li>
+    <li><a href="/gallery/">Gallery</a></li><li><a href="/projects/">Projects</a></li>
     <li><a href="#areas">Areas</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -730,7 +810,7 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
   <button class="mobile-close" onclick="toggleMenu()" aria-label="Close menu">✕</button>
   <a href="#about" onclick="toggleMenu()">About</a>
   <a href="#services" onclick="toggleMenu()">Services</a>
-  <a href="/gallery/" onclick="toggleMenu()">Gallery</a>
+  <a href="/gallery/" onclick="toggleMenu()">Gallery</a><a href="/projects/" onclick="toggleMenu()">Projects</a>
   <a href="#areas" onclick="toggleMenu()">Areas</a>
   <a href="#contact" onclick="toggleMenu()">Contact</a>
   <a href="tel:07577482723" class="mob-phone">☎ 07577 482723</a>
@@ -739,7 +819,7 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
 <!-- HERO -->
 <main>
 <section class="hero" id="home" aria-label="Hamilton Decorating — Painters and Decorators in East Sussex">
-  <img id="hero-logo" class="hero-logo" src="assets/img/logo/hamilton-decorating-logo.jpg" alt="Hamilton Decorating logo — professional painters and decorators" width="300" height="300" loading="eager">
+  <img id="hero-logo" class="hero-logo" src="assets/img/logo/hamilton-decorating-logo.jpg" alt="Hamilton Decorating logo — professional painters and decorators" width="300" height="300" loading="eager" fetchpriority="high">
   <h1 class="hero-tagline">Painters &amp; Decorators in <em>Hastings</em> &amp; East Sussex</h1>
   <p class="hero-sub">Where every wall tells your story &middot; Free quotes</p>
   <div class="hero-actions">
@@ -783,7 +863,7 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
     <div class="about-grid">
       <div class="about-visual reveal">
         <div class="about-img-placeholder">
-          <img src="assets/img/gallery/decorative-panelling-bedroom-east-sussex.jpg" alt="Decorative panelling and soft finish in a bedroom by Hamilton Decorating, East Sussex" loading="lazy">
+          <img src="assets/img/gallery/decorative-panelling-bedroom-east-sussex.jpg" alt="Decorative panelling and soft finish in a bedroom by Hamilton Decorating, East Sussex" loading="lazy" srcset="/assets/img/gallery/webp/decorative-panelling-bedroom-east-sussex-480.webp 480w, /assets/img/gallery/webp/decorative-panelling-bedroom-east-sussex-800.webp 800w, /assets/img/gallery/webp/decorative-panelling-bedroom-east-sussex-1200.webp 1200w" sizes="(max-width:580px) calc(100vw - 40px), (max-width:900px) 48vw, 340px" width="1200" height="1600">
         </div>
         <div class="about-accent" aria-hidden="true"></div>
       </div>
@@ -791,7 +871,7 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
         <span class="section-eyebrow">About Hamilton Decorating</span>
         <h2 class="section-heading" id="about-heading">Craftsmen who care about the finish — and the family inside</h2>
         <p class="section-body">Based in Hastings, East Sussex, Hamilton Decorating brings years of hands-on experience to every home and business we work in. We treat every room as if it were our own — careful prep, quality materials, and a clean site from start to finish.</p>
-        <p class="section-body" style="margin-top:14px;">From single rooms to full property renovations, we work across <a href="/painters-decorators-hastings/" style="color:var(--sage-light)">Hastings</a>, <a href="/painters-decorators-bexhill/" style="color:var(--sage-light)">Bexhill</a>, <a href="/painters-decorators-eastbourne/" style="color:var(--sage-light)">Eastbourne</a>, <a href="/painters-decorators-rye/" style="color:var(--sage-light)">Rye</a>, wider East Sussex and Tunbridge Wells. No shortcuts. No mess left behind. Just a result you'll love.</p>
+        <p class="section-body" style="margin-top:14px;">From single rooms to full property renovations, we work across <a href="/painters-decorators-hastings/" style="color:var(--sage-light)">Hastings</a>, <a href="/painters-decorators-bexhill/" style="color:var(--sage-light)">Bexhill</a>, <a href="/painters-decorators-eastbourne/" style="color:var(--sage-light)">Eastbourne</a>, <a href="/painters-decorators-rye/" style="color:var(--sage-light)">Rye</a>, <a href="/painters-decorators-battle/" style="color:var(--sage-light)">Battle</a>, <a href="/painters-decorators-polegate/" style="color:var(--sage-light)">Polegate</a>, <a href="/painters-decorators-tunbridge-wells/" style="color:var(--sage-light)">Tunbridge Wells</a> and wider East Sussex. No shortcuts. No mess left behind. Just a result you'll love.</p>
         <div style="margin-top:28px; display:flex; gap:14px; flex-wrap:wrap;">
           <a href="#contact" class="btn-primary">Book a Consultation</a>
           <a href="tel:07577482723" class="btn-outline">Call Us</a>
@@ -857,6 +937,7 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
         <a class="service-link" href="/cabinet-refinishing/">Kitchen cabinet painting in Hastings &rarr;</a>
       </article>
     </div>
+    <div class="more-services"><a href="/commercial-decorating/">Commercial Decorating</a><a href="/school-decorating/">School Decorating</a><a href="/landlord-decorating/">Landlord Decorating</a><a href="/timber-repairs/">Timber Repairs</a><a href="/door-hanging/">Door Hanging</a><a href="/skirting-architrave-fitting/">Skirting &amp; Architrave Fitting</a></div>
   </div>
 </section>
 
@@ -880,8 +961,8 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
       <div class="carousel-track-wrap">
         <div class="carousel-track" id="featured-track" role="list">
       <div class="carousel-slide" role="group" aria-label="Project 1: Period Hallway — Sage Green & Ornate Cornicing">
-        <a href="/gallery/" class="featured-img-wrap" aria-label="View Period Hallway — Sage Green & Ornate Cornicing in gallery">
-          <img src="assets/img/gallery/interior-painting-period-hallway-east-sussex.jpg" alt="Period Victorian hallway painted sage green with ornate cornicing by Hamilton Decorating East Sussex" loading="eager">
+        <a href="/projects/period-hallway-sage-green/" class="featured-img-wrap" aria-label="View project: Period Hallway — Sage Green & Ornate Cornicing">
+          <img src="assets/img/gallery/interior-painting-period-hallway-east-sussex.jpg" alt="Period Victorian hallway painted sage green with ornate cornicing by Hamilton Decorating East Sussex" loading="lazy" srcset="/assets/img/gallery/webp/interior-painting-period-hallway-east-sussex-480.webp 480w, /assets/img/gallery/webp/interior-painting-period-hallway-east-sussex-800.webp 800w, /assets/img/gallery/webp/interior-painting-period-hallway-east-sussex-1200.webp 1206w" sizes="(max-width:580px) calc(100vw - 40px), (max-width:900px) 48vw, 340px" width="1206" height="1474">
           <div class="featured-img-overlay" aria-hidden="true"></div>
           <span class="featured-img-tag">Interior Painting</span>
         </a>
@@ -891,8 +972,8 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
         </div>
       </div>
       <div class="carousel-slide" role="group" aria-label="Project 2: Open Plan Kitchen Diner — Sage Island">
-        <a href="/gallery/" class="featured-img-wrap" aria-label="View Open Plan Kitchen Diner — Sage Island in gallery">
-          <img src="assets/img/gallery/cabinet-refinishing-kitchen-diner-east-sussex.jpg" alt="Open plan kitchen diner with sage green island painted by Hamilton Decorating East Sussex" loading="eager">
+        <a href="/projects/kitchen-diner-sage-island/" class="featured-img-wrap" aria-label="View project: Open Plan Kitchen Diner — Sage Island">
+          <img src="assets/img/gallery/cabinet-refinishing-kitchen-diner-east-sussex.jpg" alt="Open plan kitchen diner with sage green island painted by Hamilton Decorating East Sussex" loading="lazy" srcset="/assets/img/gallery/webp/cabinet-refinishing-kitchen-diner-east-sussex-480.webp 480w, /assets/img/gallery/webp/cabinet-refinishing-kitchen-diner-east-sussex-800.webp 800w, /assets/img/gallery/webp/cabinet-refinishing-kitchen-diner-east-sussex-1200.webp 1206w" sizes="(max-width:580px) calc(100vw - 40px), (max-width:900px) 48vw, 340px" width="1206" height="885">
           <div class="featured-img-overlay" aria-hidden="true"></div>
           <span class="featured-img-tag">Cabinet Refinishing</span>
         </a>
@@ -902,8 +983,8 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
         </div>
       </div>
       <div class="carousel-slide" role="group" aria-label="Project 3: Cloakroom WC — Morris & Co. Wallpaper">
-        <a href="/gallery/" class="featured-img-wrap" aria-label="View Cloakroom WC — Morris & Co. Wallpaper in gallery">
-          <img src="assets/img/gallery/wallpaper-hanging-cloakroom-hastings.jpg" alt="Downstairs cloakroom with Morris and Co wallpaper and teal tongue and groove panelling — Hamilton Decorating" loading="lazy">
+        <a href="/projects/cloakroom-morris-wallpaper/" class="featured-img-wrap" aria-label="View project: Cloakroom WC — Morris & Co. Wallpaper">
+          <img src="assets/img/gallery/wallpaper-hanging-cloakroom-hastings.jpg" alt="Downstairs cloakroom with Morris and Co wallpaper and teal tongue and groove panelling — Hamilton Decorating" loading="lazy" srcset="/assets/img/gallery/webp/wallpaper-hanging-cloakroom-hastings-480.webp 480w, /assets/img/gallery/webp/wallpaper-hanging-cloakroom-hastings-800.webp 800w, /assets/img/gallery/webp/wallpaper-hanging-cloakroom-hastings-1200.webp 1206w" sizes="(max-width:580px) calc(100vw - 40px), (max-width:900px) 48vw, 340px" width="1206" height="1480">
           <div class="featured-img-overlay" aria-hidden="true"></div>
           <span class="featured-img-tag">Wallpaper Hanging</span>
         </a>
@@ -914,7 +995,7 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
       </div>
       <div class="carousel-slide" role="group" aria-label="Project 4: Home Office — Dark Navy Study">
         <a href="/gallery/" class="featured-img-wrap" aria-label="View Home Office — Dark Navy Study in gallery">
-          <img src="assets/img/gallery/interior-painting-home-office-hastings.jpg" alt="Dark navy home office with built-in shelving and desk — interior painting by Hamilton Decorating, East Sussex" loading="lazy">
+          <img src="assets/img/gallery/interior-painting-home-office-hastings.jpg" alt="Dark navy home office with built-in shelving and desk — interior painting by Hamilton Decorating, East Sussex" loading="lazy" srcset="/assets/img/gallery/webp/interior-painting-home-office-hastings-480.webp 480w, /assets/img/gallery/webp/interior-painting-home-office-hastings-800.webp 800w, /assets/img/gallery/webp/interior-painting-home-office-hastings-1200.webp 1206w" sizes="(max-width:580px) calc(100vw - 40px), (max-width:900px) 48vw, 340px" width="1206" height="1481">
           <div class="featured-img-overlay" aria-hidden="true"></div>
           <span class="featured-img-tag">Interior Painting</span>
         </a>
@@ -925,7 +1006,7 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
       </div>
       <div class="carousel-slide" role="group" aria-label="Project 5: Front Door — Gloss Black Exterior">
         <a href="/gallery/" class="featured-img-wrap" aria-label="View Front Door — Gloss Black Exterior in gallery">
-          <img src="assets/img/gallery/exterior-painting-front-door-east-sussex.jpg" alt="Gloss black front door painted by Hamilton Decorating — exterior painting East Sussex" loading="lazy">
+          <img src="assets/img/gallery/exterior-painting-front-door-east-sussex.jpg" alt="Gloss black front door painted by Hamilton Decorating — exterior painting East Sussex" loading="lazy" srcset="/assets/img/gallery/webp/exterior-painting-front-door-east-sussex-480.webp 480w, /assets/img/gallery/webp/exterior-painting-front-door-east-sussex-800.webp 800w, /assets/img/gallery/webp/exterior-painting-front-door-east-sussex-1200.webp 1206w" sizes="(max-width:580px) calc(100vw - 40px), (max-width:900px) 48vw, 340px" width="1206" height="1491">
           <div class="featured-img-overlay" aria-hidden="true"></div>
           <span class="featured-img-tag">Exterior Painting</span>
         </a>
@@ -936,7 +1017,7 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
       </div>
       <div class="carousel-slide" role="group" aria-label="Project 6: Tropical Feature Wall — Bedroom">
         <a href="/gallery/" class="featured-img-wrap" aria-label="View Tropical Feature Wall — Bedroom in gallery">
-          <img src="assets/img/gallery/wallpaper-hanging-tropical-bedroom-hastings.jpg" alt="Bold tropical botanical wallpaper feature wall in a bedroom — wallpaper hanging by Hamilton Decorating, Hastings" loading="lazy">
+          <img src="assets/img/gallery/wallpaper-hanging-tropical-bedroom-hastings.jpg" alt="Bold tropical botanical wallpaper feature wall in a bedroom — wallpaper hanging by Hamilton Decorating, Hastings" loading="lazy" srcset="/assets/img/gallery/webp/wallpaper-hanging-tropical-bedroom-hastings-480.webp 480w, /assets/img/gallery/webp/wallpaper-hanging-tropical-bedroom-hastings-800.webp 800w, /assets/img/gallery/webp/wallpaper-hanging-tropical-bedroom-hastings-1200.webp 1206w" sizes="(max-width:580px) calc(100vw - 40px), (max-width:900px) 48vw, 340px" width="1206" height="1182">
           <div class="featured-img-overlay" aria-hidden="true"></div>
           <span class="featured-img-tag">Wallpaper Hanging</span>
         </a>
@@ -997,7 +1078,7 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
         </div>
       </div>
       <div class="why-visual reveal">
-        <img src="assets/img/gallery/acoustic-panelling-feature-wall-east-sussex.jpg" alt="Acoustic panelling feature wall installed by Hamilton Decorating, East Sussex" loading="lazy">
+        <img src="assets/img/gallery/acoustic-panelling-feature-wall-east-sussex.jpg" alt="Acoustic panelling feature wall installed by Hamilton Decorating, East Sussex" loading="lazy" srcset="/assets/img/gallery/webp/acoustic-panelling-feature-wall-east-sussex-480.webp 480w, /assets/img/gallery/webp/acoustic-panelling-feature-wall-east-sussex-800.webp 800w, /assets/img/gallery/webp/acoustic-panelling-feature-wall-east-sussex-1200.webp 1200w" sizes="(max-width:580px) calc(100vw - 40px), (max-width:900px) 48vw, 340px" width="1200" height="1600">
         <blockquote class="why-quote">
           "Every room has the potential to be a masterpiece. We're here to help you find it."
           <cite>— Hamilton Decorating</cite>
@@ -1078,14 +1159,17 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
   <div class="section-inner">
     <span class="section-eyebrow reveal" style="color:var(--sage-light);">Coverage</span>
     <h2 class="section-heading reveal" id="areas-heading" style="color:var(--cream);">Areas we serve</h2>
-    <p class="section-body reveal" style="color:rgba(232,213,190,0.65); margin-top:14px;">Proudly serving homeowners and businesses across Hastings, Bexhill, Eastbourne, Rye and the wider East Sussex area. Not sure if we cover you? Just give us a call.</p>
+    <p class="section-body reveal" style="color:rgba(232,213,190,0.65); margin-top:14px;">Proudly serving homeowners and businesses across Hastings, Bexhill, Eastbourne, Rye, Battle, Polegate, Tunbridge Wells and the wider East Sussex area. Not sure if we cover you? Just give us a call.</p>
     <div class="areas-grid six reveal" role="list">
       <a class="area-item" role="listitem" href="/painters-decorators-hastings/"><div class="area-name">Hastings</div><div class="area-county">Painters &amp; Decorators</div></a>
       <a class="area-item" role="listitem" href="/painters-decorators-bexhill/"><div class="area-name">Bexhill-on-Sea</div><div class="area-county">Painters &amp; Decorators</div></a>
       <a class="area-item" role="listitem" href="/painters-decorators-eastbourne/"><div class="area-name">Eastbourne</div><div class="area-county">Painters &amp; Decorators</div></a>
       <a class="area-item" role="listitem" href="/painters-decorators-rye/"><div class="area-name">Rye</div><div class="area-county">Painters &amp; Decorators</div></a>
+      <a class="area-item" role="listitem" href="/painters-decorators-battle/"><div class="area-name">Battle</div><div class="area-county">Painters &amp; Decorators</div></a>
+      <a class="area-item" role="listitem" href="/painters-decorators-polegate/"><div class="area-name">Polegate</div><div class="area-county">Painters &amp; Decorators</div></a>
+      <a class="area-item" role="listitem" href="/painters-decorators-tunbridge-wells/"><div class="area-name">Tunbridge Wells</div><div class="area-county">Painters &amp; Decorators</div></a>
       <div class="area-item" role="listitem"><div class="area-name">Rother</div><div class="area-county">District</div></div>
-      <div class="area-item" role="listitem"><div class="area-name">Tunbridge Wells</div><div class="area-county">Kent</div></div>
+      <div class="area-item" role="listitem"><div class="area-name">East Sussex</div><div class="area-county">Wider area</div></div>
     </div>
   </div>
 </section>
@@ -1148,10 +1232,17 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
             <option>Interior Painting</option>
             <option>Exterior Painting</option>
             <option>Wallpaper Hanging</option>
+            <option>Acoustic &amp; Decorative Panelling</option>
             <option>Decorative Finishes</option>
             <option>Colour Consultation</option>
             <option>Cabinet Refinishing</option>
             <option>Full Property Redecoration</option>
+            <option>Commercial Decorating</option>
+            <option>School Decorating</option>
+            <option>Landlord Decorating</option>
+            <option>Timber Repairs</option>
+            <option>Door Hanging</option>
+            <option>Skirting &amp; Architrave Fitting</option>
             <option>Other / Not Sure Yet</option>
           </select>
         </div>
@@ -1159,8 +1250,13 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
           <label for="message">Tell us about your project</label>
           <textarea id="message" name="message" placeholder="Property type, rooms, timescales, anything helpful..."></textarea>
         </div>
-        <button class="form-submit" onclick="handleSubmit()" type="button" style="display:flex;align-items:center;justify-content:center;gap:10px;line-height:1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Send via WhatsApp</button>
-        <p style="font-size:11px; color:rgba(232,213,190,0.3); margin-top:10px;">We aim to respond within 24 hours.</p>
+        <div class="form-hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-buttons">
+        <button class="form-submit" id="send-email" type="button">Send by email</button>
+        <button class="form-submit form-submit-alt" id="send-whatsapp" type="button" style="display:flex;align-items:center;justify-content:center;gap:10px;line-height:1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Send via WhatsApp</button>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <p style="font-size:12px; color:rgba(232,213,190,0.6); margin-top:10px;">We aim to respond within 24 hours. See our <a href="/privacy-policy/" style="color:inherit">privacy notice</a> for how we use your details.</p>
       </div>
     </div>
   </div>
@@ -1171,15 +1267,7 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
 <footer>
   <p class="footer-copy">&copy; 2026 Hamilton Decorating. Hastings, East Sussex. All rights reserved.</p>
   <nav class="footer-links" aria-label="Footer navigation">
-    <a href="#home">Home</a>
-    <a href="#services">Services</a>
-    <a href="/gallery/">Gallery</a>
-    <a href="#contact">Contact</a>
-    <a href="/painters-decorators-hastings/">Hastings</a>
-    <a href="/painters-decorators-bexhill/">Bexhill</a>
-    <a href="/painters-decorators-eastbourne/">Eastbourne</a>
-    <a href="/painters-decorators-rye/">Rye</a>
-    <a href="tel:07577482723">07577 482723</a>
+    <a href="/">Home</a><a href="/gallery/">Gallery</a><a href="/projects/">Projects</a><a href="/painters-decorators-hastings/">Hastings</a><a href="/painters-decorators-bexhill/">Bexhill</a><a href="/painters-decorators-eastbourne/">Eastbourne</a><a href="/painters-decorators-rye/">Rye</a><a href="/painters-decorators-battle/">Battle</a><a href="/painters-decorators-polegate/">Polegate</a><a href="/painters-decorators-tunbridge-wells/">Tunbridge Wells</a><a href="/privacy-policy/">Privacy</a><a href="tel:07577482723">07577 482723</a>
   </nav>
   <div class="footer-badge" aria-hidden="true">Hamilton<span style="color:var(--sage);">.</span></div>
 </footer>
@@ -1225,28 +1313,7 @@ nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padd
   }, { threshold: 0.1 });
   reveals.forEach(el => observer.observe(el));
 
-  // Form submit
-  function handleSubmit() {
-    const name = document.getElementById('name').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const service = document.getElementById('service').value;
-    const message = document.getElementById('message').value.trim();
-    if (!name) { alert('Please enter your name.'); return; }
-    if (!phone && !email) { alert('Please enter a phone number or email so we can get back to you.'); return; }
-    // Build WhatsApp message
-    const lines = [
-      'Hi Hamilton Decorating, I\'d like a free quote.',
-      '',
-      'Name: ' + name,
-      phone ? 'Phone: ' + phone : '',
-      email ? 'Email: ' + email : '',
-      service ? 'Service: ' + service : '',
-      message ? 'Details: ' + message : ''
-    ].filter(Boolean);
-    const waText = encodeURIComponent(lines.join('\n'));
-    window.open('https://wa.me/447577482723?text=' + waText, '_blank');
-  }
+  // Quote form: handled in /assets/js/site.js
 
   // ── CAROUSEL ENGINE ──
   const carousels = {};

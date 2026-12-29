@@ -549,3 +549,22 @@ a.area-item:hover{background:var(--charcoal-light)}
 @media (max-width:768px){.page-hero{padding:calc(110px + var(--safe-top)) 24px 48px}.photo-row{grid-template-columns:1fr}body{padding-bottom:64px}}
 
 nav.footer-links{position:static;top:auto;left:auto;right:auto;z-index:auto;padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;transition:none;justify-content:flex-start}
+
+/* Projects */
+.project-photos{display:grid;gap:16px;margin-top:30px}
+.job-facts dt{font-size:12px;color:rgba(232,213,190,.6);margin-top:10px}
+.job-facts dd{font-size:15px;color:var(--cream);margin:2px 0 0}
+.job-facts a,.project-more a{color:var(--sage-light)}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:24px}
+.project-card{display:flex;flex-direction:column;background:var(--charcoal-light);color:var(--cream);text-decoration:none;border-top:3px solid var(--sage)}
+.project-card:hover h2,.project-card:focus-visible h2{color:var(--sage-light)}
+.project-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.project-card-body{padding:22px;font-size:14px;font-weight:300;line-height:1.7;color:rgba(232,213,190,.75)}
+.project-card-tag{font-size:12px;color:var(--sage-light)}
+.project-card h2{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;line-height:1.25;color:var(--cream);margin:6px 0 8px}
+.project-more{margin-top:32px;font-size:15px;font-weight:300;color:rgba(232,213,190,.75)}
+.before-after{align-items:start}
+.before-after img{aspect-ratio:3/4;object-fit:cover}
+.before-after figcaption{font-size:13px;color:var(--cream)}
+
+@media (min-width:769px) and (max-width:1080px){#main-nav{padding-left:24px;padding-right:24px}.nav-links{gap:18px}.nav-links a{font-size:12px;letter-spacing:.05em}.nav-phone{display:none}.nav-cta{white-space:nowrap}}

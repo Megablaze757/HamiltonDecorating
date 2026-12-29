@@ -1,0 +1,38 @@
+{% assign og_image = include.image %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2b2b2b">
+{% assign heading = page.seo_title | default: page.title %}<title>{{ heading | escape }} | Hamilton Decorating</title>
+<meta name="description" content="{{ page.summary | default: page.description | strip_html | strip_newlines | escape | truncate: 160 }}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="{{ heading | escape }} | Hamilton Decorating">
+<meta property="og:description" content="{{ page.summary | default: page.description | strip_html | strip_newlines | escape | truncate: 160 }}">
+<meta property="og:image" content="{{ site.url }}{{ og_image | default: '/assets/img/logo/hamilton-decorating-logo.jpg' }}">
+<meta property="og:site_name" content="Hamilton Decorating">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<nav id="main-nav" role="navigation" aria-label="Main navigation">
+  <a href="/" class="nav-logo" aria-label="Hamilton Decorating home">Hamilton<span>.</span></a>
+  <ul class="nav-links" role="list">
+    <li><a href="/#about">About</a></li><li><a href="/#services">Services</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/projects/">Projects</a></li><li><a href="/#areas">Areas</a></li><li><a href="/#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right"><a href="tel:07577482723" class="nav-phone" aria-label="Call us on 07577 482723">07577 482723</a><a href="/#contact" class="nav-cta">Free Quote</a></div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Open navigation menu" aria-expanded="false" id="hamburger-btn"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <button class="mobile-close" onclick="toggleMenu()" aria-label="Close menu">✕</button>
+  <a href="/#about" onclick="toggleMenu()">About</a><a href="/#services" onclick="toggleMenu()">Services</a><a href="/gallery/" onclick="toggleMenu()">Gallery</a><a href="/projects/" onclick="toggleMenu()">Projects</a><a href="/#areas" onclick="toggleMenu()">Areas</a><a href="/#contact" onclick="toggleMenu()">Contact</a>
+  <a href="tel:07577482723" class="mob-phone">☎ 07577 482723</a>
+</div>
